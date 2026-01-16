@@ -5,6 +5,8 @@ const cors = require("cors");
 const registerFaceRoute = require("./routes/registerFace");
 const studentsRoute = require("./routes/students");
 const studentRoute = require("./routes/student");
+const attendanceRoute = require("./routes/attendance");
+
 
 require("dotenv").config();
 
@@ -29,6 +31,7 @@ mongoose
 app.use("/api", registerFaceRoute);
 app.use("/api", studentsRoute);
 app.use("/api", studentRoute);
+app.use("/api", attendanceRoute);
 
 // 🔹 Test route
 app.get("/", (req, res) => {
