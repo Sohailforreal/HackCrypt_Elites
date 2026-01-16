@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Face Verification</title>
+  <script src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <style>
+    body {
+      background: #020617;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+    video {
+      transform: scaleX(-1);
+      border-radius: 10px;
+    }
+    .result {
+      font-size: 22px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Face Verification</h2>
+<video id="video" width="320" height="240" autoplay muted></video>
+<p class="result" id="result">Initializing...</p>
+
+<script src="verify.js"></script>
+
+</body>
+</html>

@@ -99,12 +99,21 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   async function saveFaceToDB() {
-  alert("Sending face data to backend...");
+  const studentId = prompt("Enter Student ID (e.g. TEIT002):");
+  const name = prompt("Enter Student Name:");
+  const className = prompt("Enter Class (e.g. TE IT):");
+
+  if (!studentId || !name || !className) {
+    alert("All fields are required ❌");
+    return;
+  }
+
+  alert("Registering face for " + name);
 
   const payload = {
-    studentId: "TEIT001",
-    name: "Demo Student",
-    className: "TE IT",
+    studentId,
+    name,
+    className,
     faceDescriptors: registeredDescriptors
   };
 
@@ -117,8 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const result = await response.json();
   alert(result.message);
 }
-  
-
   // ---------- FLOW CONTROL ----------
   async function init() {
     await startCamera();

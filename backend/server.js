@@ -1,16 +1,20 @@
-const registerFaceRoute = require("./routes/registerFace");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+
+const registerFaceRoute = require("./routes/registerFace");
+const studentsRoute = require("./routes/students");
+const studentRoute = require("./routes/student");
+
+require("dotenv").config();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use("/api", registerFaceRoute);
 
 // 🔹 MongoDB connection
-const MONGO_URI = "mongodb+srv://mohammedsohailshaikh027_db_user:FnxYGMCskoHTWsVT@attendance-cluster.ry6l2re.mongodb.net/?appName=attendance-cluster";
+const MONGO_URI = process.env.MONGO_URI;
 
 mongoose
   .connect(MONGO_URI)
@@ -20,6 +24,11 @@ mongoose
   .catch((err) => {
     console.error("MongoDB connection error ❌", err);
   });
+
+// 🔹 ROUTES (THIS PART WAS BROKEN)
+app.use("/api", registerFaceRoute);
+app.use("/api", studentsRoute);
+app.use("/api", studentRoute);
 
 // 🔹 Test route
 app.get("/", (req, res) => {
